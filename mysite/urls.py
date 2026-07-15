@@ -4,6 +4,7 @@ from django.urls import path, include, re_path
 from django.conf import settings
 from django.http import HttpResponse, Http404
 from django.views.static import serve
+from django.views.generic.base import RedirectView
 
 
 def serve_frontend(request, path=''):
@@ -48,6 +49,13 @@ def serve_frontend(request, path=''):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    # Some browsers/crawlers request this regardless of the <link rel="icon">
+    # tags already on every page — redirect rather than let it fall through
+    # to the catch-all frontend route below (which would 200 with index.html
+    # under the wrong content-type instead of serving an icon).
+    path('favicon.ico', RedirectView.as_view(url='/static/images/favicon.ico', permanent=True)),
+
     path('api/', include('store.urls')),
 
     # media files

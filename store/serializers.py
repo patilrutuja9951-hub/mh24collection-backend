@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Product, Category, Review
+from .models import Product, Category
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -8,15 +8,8 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class ReviewSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Review
-        fields = '__all__'
-
-
 class ProductSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
-    reviews = ReviewSerializer(read_only=True, many=True)
 
     class Meta:
         model = Product
